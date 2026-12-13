@@ -2074,28 +2074,201 @@ $H^1_{\mathrm{dR}}(T^n) \cong \mathbb{R}^n$（基底 $dx^i$ は閉形式だが�
 \end{note}
 
 \section{複素幾何における変形理論（小平・スペンサー理論）}
+\label{sec:kodaira-spencer}
 
-モジュライ空間の接空間をコホモロジーで捉える枠組みは、ゲージ理論に限らず、弦理論における余剰次元（Calabi--Yau多様体など）の分類でも中心的な役割を果たす。多様体の「複素構造」のモジュライ空間を記述する小平・スペンサー（Kodaira--Spencer）理論\cite{kodairaspencer1958}を概観しよう。
+前節では、ゲージ接続のモジュライ空間の接空間が変形複体のコホモロジー $H^1(M, d_A)$ で与えられることを見た。この「\textbf{閉じた変形 $/$ 冗長な変形 $=$ コホモロジー}」という考え方はゲージ理論に限らない。本節では同じ考え方を\textbf{複素構造}の変形に適用する。これが小平・スペンサー（Kodaira--Spencer）理論\cite{kodairaspencer1958}であり、弦理論のCalabi--Yauコンパクト化（モジュライ・スカラー場の数え上げ）や、弦の世界面（リーマン面）上の経路積分で中心的な役割を果たす。
 
-複素多様体 $X$ の複素構造を変形するとは、局所的な正則座標の取り替え方（推移関数）をわずかにずらすこと、あるいは同値な言い方として、概複素構造 $J$（$J^2 = -1$ を満たすテンソル）を可積分条件を保ちながら変形することに等しい。
-複素座標 $(z^i, \bar{z}^{\bar{j}})$ において、正則ベクトル束 $T_X$ に値をとる反正則微分形式、すなわち Beltrami 微分 $\mu \in \Omega^{0,1}(X, T_X)$ を導入する。局所的には $\mu = \mu_{\bar{j}}^i \frac{\partial}{\partial z^i} d\bar{z}^{\bar{j}}$ と書ける。
+\paragraph{先にゴールを見ておく}
+本節で得られる結果は、前節の結果と次のように一対一に対応する。慣れない記号が並ぶが、以下で1行ずつ説明していくので、今は「左の列と同じ構造が右の列にもある」ことだけを見てほしい。
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l|c|c}
+    & ゲージ接続（前節） & 複素構造（本節） \\ \hline
+    変形するもの & 接続 $A$ & 複素構造（正則関数の定め方） \\
+    無限小変形 & $\delta A \in \Omega^1(M, \mathrm{ad}P)$ & Beltrami微分 $\mu \in \Omega^{0,1}(X, T_X)$ \\
+    満たすべき条件（線形化） & 平坦性 $d_A\,\delta A = 0$ & 可積分性 $\bar\partial \mu = 0$ \\
+    冗長な（見かけの）変形 & ゲージ変換 $\delta A = d_A \epsilon$ & 座標変換 $\mu = \bar\partial V$ \\
+    接空間 & $H^1(M, d_A)$ & $H^1(X, T_X)$ \\
+    $H^0$ & 無限小自己同型（固定部分群） & 正則ベクトル場（自己同型） \\
+    $H^2$ & 変形の障害 & 変形の障害
+\end{tabular}
+\end{center}
+
+\paragraph{そもそも「複素構造」とは何か}
+実2次元の平面 $\mathbb{R}^2 \ni (x, y)$ を複素平面とみなすには、$z = x + iy$ という\textbf{組み合わせを選ぶ}必要がある。しかしこの選び方は一通りではない。例えば $a > 0$ を定数として $z' = x + i a y$ を選んでもよい。$z$ を正則座標とみなす立場と $z'$ を正則座標とみなす立場では、「正則関数」の範囲が異なる。実際、$x = (z' + \bar z')/2,\ y = (z' - \bar z')/(2ia)$ を代入すると
+\begin{equation*}
+    z = x + iy = \frac{1}{2}\Bigl(1 + \frac{1}{a}\Bigr) z' + \frac{1}{2}\Bigl(1 - \frac{1}{a}\Bigr) \bar z'
+    \qquad\Longrightarrow\qquad
+    \frac{\partial z}{\partial \bar z'} = \frac{1}{2}\Bigl(1 - \frac{1}{a}\Bigr) \neq 0 \quad (a \neq 1)
+\end{equation*}
+であり、$z$ は $z'$ の意味では正則でない。このように、同じ実多様体の上でも\textbf{「どの関数を正則と呼ぶか」は追加のデータ}であり、これを\textbf{複素構造}という。（同じことを接空間の言葉で言えば、「$i$ 倍」に相当する線形写像 $J$（$J^2 = -1$）を各点で指定することに当たり、$J$ を\textbf{概複素構造}と呼ぶ。）
+
+局所的には、どんな2つの複素構造も座標変換で互いに移り合う（上の例なら $y \to y/a$ と伸ばせばよい）。しかしトーラスのようなコンパクトな多様体の上では、周期性と両立する座標変換だけが許されるため、\textbf{大域的には}互いに移り合わない複素構造が現れる。第\ref{ch:intro}章のトーラスのモジュライ $\tau$ がその典型例であった。本節の目標は、この「移り合わない変形」の無限小版を数えることである。
+
+\paragraph{1次元の場合：Beltrami微分}
+まずリーマン面（複素1次元）で考える。$X$ の元の複素構造の局所正則座標を $z$ とし、少しだけ変形した新しい複素構造の局所正則座標を $w(z, \bar z)$ とする。$w$ は元の構造では正則とは限らないので $\partial_{\bar z} w \neq 0$ でもよい。変形が小さければ $\partial_z w \neq 0$ なので、比
+\begin{equation}
+    \mu \equiv \frac{\partial_{\bar z} w}{\partial_z w}
+    \qquad\Longleftrightarrow\qquad
+    \partial_{\bar z} w = \mu\, \partial_z w
+    \label{eq:beltrami-eq}
+\end{equation}
+を定義できる。後者を\textbf{Beltrami方程式}、$\mu$ を\textbf{Beltrami微分}と呼ぶ。これを使うと
+\begin{equation}
+    dw = \partial_z w\, dz + \partial_{\bar z} w\, d\bar z = (\partial_z w)\,\bigl(dz + \mu\, d\bar z\bigr)
+\end{equation}
+となる。つまり「新しい構造での正則な1形式」は（全体の因子を除いて）$dz + \mu\,d\bar z$ である。関数 $f$ が新しい構造で正則であるとは $df \propto dw$ となること、すなわち
+\begin{equation}
+    \bigl(\partial_{\bar z} - \mu\, \partial_z\bigr) f = 0
+    \label{eq:new-holomorphic}
+\end{equation}
+を満たすことである。したがって\textbf{$\mu$ を与えれば「どの関数が正則か」が決まり、複素構造が決まる}。$\mu = 0$ が元の複素構造である。
+
+$\mu$ の幾何学的な意味は図\ref{fig:beltrami-ellipse}のとおりである。新しい構造で「円」に見える微小図形 $|dw| = \text{一定}$ は、元の座標では $|dz + \mu\, d\bar z| = \text{一定}$ という\textbf{楕円}になる。$dz = \rho e^{i\theta}$ と書くと $|dz + \mu\,d\bar z| = \rho\,|1 + |\mu| e^{i(\arg\mu - 2\theta)}|$ なので、楕円の長軸と短軸の比は $(1 + |\mu|)/(1 - |\mu|)$ である。$\mu$ は「各点で無限小の円をどれだけ・どの向きに潰すか」を表しており、向きを保つためには $|\mu| < 1$ が必要である。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+    \begin{scope}
+        \draw[->, gray] (-1.8,0) -- (1.8,0) node[right] {$\mathrm{Re}\,z$};
+        \draw[->, gray] (0,-1.8) -- (0,1.8) node[above] {$\mathrm{Im}\,z$};
+        \draw[dashed, gray!70!black] (0,0) circle (1);
+        \draw[very thick, blue!70!black] (0,0) ellipse (0.62 and 1.38);
+        \node[font=\small, align=center] at (0,-2.4) {元の座標 $z$ で見た図形\\（破線：元の構造の円、実線：新しい構造の円）};
+    \end{scope}
+    \draw[->, thick] (2.4,0.3) to[bend left=20] node[above, font=\small] {$w(z,\bar z)$} (4.0,0.3);
+    \begin{scope}[xshift=6.3cm]
+        \draw[->, gray] (-1.8,0) -- (1.8,0) node[right] {$\mathrm{Re}\,w$};
+        \draw[->, gray] (0,-1.8) -- (0,1.8) node[above] {$\mathrm{Im}\,w$};
+        \draw[very thick, blue!70!black] (0,0) circle (1);
+        \node[font=\small, align=center] at (0,-2.4) {新しい正則座標 $w$ で見た図形\\（$|dw| = $ 一定）};
+    \end{scope}
+\end{tikzpicture}
+\caption{Beltrami微分の意味（$\mu$ が正の実数の場合）。新しい複素構造で無限小の円に見える図形は、元の座標では長軸と短軸の比が $(1+|\mu|)/(1-|\mu|)$ の楕円になる。$\arg\mu$ を変えると楕円の向きが回転する。}
+\label{fig:beltrami-ellipse}
+\end{figure}
+
+\paragraph{なぜ「$T_X$ に値をとる $(0,1)$ 形式」なのか}
+$\mu$ は関数ではなく、添字構造をもつ量である。元の構造での正則座標変換 $z \to \tilde z(z)$ を行うと、$w$ は同じ関数のまま
+\begin{equation*}
+    \partial_{\bar{\tilde z}} w = \overline{\Bigl(\frac{dz}{d\tilde z}\Bigr)}\,\partial_{\bar z} w, \qquad
+    \partial_{\tilde z} w = \frac{dz}{d\tilde z}\,\partial_z w
+    \qquad\Longrightarrow\qquad
+    \tilde\mu = \mu\, \frac{d\tilde z/dz}{\overline{d\tilde z/dz}}
+\end{equation*}
+と変換する。これは $\mu$ に $d\bar z$ と $\partial_z$ を1つずつくっつけた組み合わせ
+\begin{equation}
+    \mu = \mu^z{}_{\bar z}\; d\bar z \otimes \frac{\partial}{\partial z}
+\end{equation}
+が座標によらないことを意味する（$d\bar{\tilde z} = \overline{(d\tilde z/dz)}\, d\bar z$、$\partial_{\tilde z} = (dz/d\tilde z)\,\partial_z$ を掛ければ因子が打ち消し合う）。$d\bar z$ を1つもつ微分形式を $(0,1)$ 形式と呼び、$\partial_z$ は正則接束 $T_X$ の元であるから、$\mu$ は\textbf{正則接束 $T_X$ に値をとる $(0,1)$ 形式}、すなわち $\mu \in \Omega^{0,1}(X, T_X)$ である。前節で $\delta A$ が「$\mathrm{ad}P$ に値をとる1形式」であったことに対応する。
+
+\paragraph{高次元の場合と可積分条件}
+複素 $n$ 次元でも同様に、新しい構造で正則な1形式を（1次の近似で）
+\begin{equation}
+    \theta^i = dz^i + \mu^i{}_{\bar j}\, d\bar z^{\bar j}, \qquad
+    \mu = \mu^i{}_{\bar j}\, d\bar z^{\bar j} \otimes \frac{\partial}{\partial z^i} \in \Omega^{0,1}(X, T_X)
+\end{equation}
+とおく。\eqref{eq:new-holomorphic} に対応して、新しい構造での正則関数 $f$ は
+\begin{equation}
+    \bar L_{\bar j} f = 0 \quad (j = 1, \dots, n), \qquad
+    \bar L_{\bar j} \equiv \frac{\partial}{\partial \bar z^{\bar j}} - \mu^i{}_{\bar j} \frac{\partial}{\partial z^i}
+\end{equation}
+を満たす関数として定義される（$\theta^i(\bar L_{\bar j}) = -\mu^i{}_{\bar j} + \mu^i{}_{\bar j} = 0$ なので、$\bar L_{\bar j}$ は新しい構造での「反正則方向」のベクトル場である）。
+
+ところが $n \geq 2$ では、\textbf{任意の $\mu$ が許されるわけではない}。複素構造であるためには、各点の近くに $n$ 個の独立な新しい正則座標 $w^1, \dots, w^n$（連立方程式 $\bar L_{\bar j} f = 0$ の解）が存在しなければならない。$n$ 本の方程式を同時に満たす解が十分にあるためには、まず
+\begin{equation*}
+    \bar L_{\bar j} f = \bar L_{\bar k} f = 0 \quad\Longrightarrow\quad [\bar L_{\bar j}, \bar L_{\bar k}]\, f = 0
+\end{equation*}
+が矛盾なく成り立たねばならない。すなわち交換子 $[\bar L_{\bar j}, \bar L_{\bar k}]$ は再び $\bar L$ たちの線形結合でなければならない（Frobeniusの条件）。
 
 \begin{note}
-複素構造を変形するということは、新しい「正則な微分」$\bar{\partial}'$ を定義することである。変形された構造のもとでの反正則微分を $\bar{\partial}' = \bar{\partial} - \mu$ とする。
-これが正当な複素構造を定義するためには、Newlander-Nirenbergの定理より可積分条件 $(\bar{\partial}')^2 = 0$ を満たさなければならない。
+交換子を計算する。$\partial_{\bar j} \equiv \partial/\partial\bar z^{\bar j}$、$\partial_l \equiv \partial/\partial z^l$ と略記すると、
 \begin{align*}
-(\bar{\partial} - \mu)^2 &= \bar{\partial}^2 - \bar{\partial}\mu - \mu\bar{\partial} + \mu \wedge \mu \\
-&= - (\bar{\partial}\mu) + \frac{1}{2}[\mu, \mu] = 0
+    [\bar L_{\bar j}, \bar L_{\bar k}]
+    &= [\partial_{\bar j} - \mu^l{}_{\bar j}\partial_l,\ \partial_{\bar k} - \mu^m{}_{\bar k}\partial_m] \\
+    &= \Bigl( -\partial_{\bar j}\mu^i{}_{\bar k} + \partial_{\bar k}\mu^i{}_{\bar j}
+       + \mu^l{}_{\bar j}\,\partial_l \mu^i{}_{\bar k} - \mu^l{}_{\bar k}\,\partial_l \mu^i{}_{\bar j} \Bigr)\partial_i
 \end{align*}
-ここで $\bar{\partial}^2 = 0$ を用いた。無限小変形（$\mu$ の1次のみ）を考える場合、非線形項 $[\mu, \mu]$ を無視できるため、線形化された可積分条件は
-\begin{equation}
-    \bar{\partial} \mu = 0
-\end{equation}
-となる。すなわち、$\mu$ は $\bar{\partial}$-閉形式でなければならない。
+となる。右辺は $\partial_i$ 方向の成分しかもたない。一方、$\bar L$ たちの線形結合 $c^j \bar L_{\bar j}$ は係数が0でない限り必ず $\partial_{\bar j}$ 成分をもつ。したがって交換子が $\bar L$ の線形結合であるためには、右辺が0でなければならない：
+\begin{equation*}
+    \partial_{\bar j}\mu^i{}_{\bar k} - \partial_{\bar k}\mu^i{}_{\bar j}
+    = \mu^l{}_{\bar j}\,\partial_l \mu^i{}_{\bar k} - \mu^l{}_{\bar k}\,\partial_l \mu^i{}_{\bar j}.
+\end{equation*}
+左辺は $(0,2)$ 形式 $\bar\partial\mu$ の成分、右辺はベクトル場の括弧と外積を組み合わせた $\frac{1}{2}[\mu, \mu]$ の成分である。
 \end{note}
 
-一方で、単なる座標変換（微分同相写像）による複素構造の変化は物理的な変形（モジュライの移動）ではない。複素ベクトル場 $V = V^i \frac{\partial}{\partial z^i}$ に沿った微小な座標変換を行うと、Beltrami微分は $\delta \mu = \bar{\partial} V$ だけシフトする。
-したがって、物理的に意味のある複素構造の微小変形は、$\bar{\partial}$-閉である $\mu$ を、$\bar{\partial}$-完全である $\bar{\partial}V$ で割った空間の元となる。これはまさに Dolbeault コホモロジー群に他ならない。
+こうして得られる条件
+\begin{equation}
+    \bar\partial \mu = \frac{1}{2}[\mu, \mu]
+    \label{eq:integrability-mu}
+\end{equation}
+を\textbf{可積分条件}という。逆にこの条件が満たされれば新しい正則座標が実際に存在することが知られている（\textbf{Newlander--Nirenbergの定理}）。無限小変形（$\mu$ の1次まで）を考えるときは右辺の2次の項を落とせるので、線形化された可積分条件は
+\begin{equation}
+    \bar\partial \mu = 0
+    \label{eq:linear-integrability}
+\end{equation}
+となる。すなわち $\mu$ は\textbf{$\bar\partial$-閉}でなければならない。
+
+\begin{note}
+\eqref{eq:integrability-mu} は、ゲージ理論で $A + \delta A$ が平坦である条件
+\begin{equation*}
+    F(A + \delta A) = \underbrace{F(A)}_{=0} + d_A \delta A + \delta A \wedge \delta A = 0
+\end{equation*}
+と全く同じ形（「線形項 $+$ 2次の項 $= 0$」，Maurer--Cartan方程式と呼ばれる）をしている。前節の線形化条件 $d_A\delta A = 0$ が \eqref{eq:linear-integrability} に対応し、2次の項が次節で扱う「障害」の起源になる。また、複素1次元（リーマン面）では $(0,2)$ 形式が存在しない（$d\bar z \wedge d\bar z = 0$）ので、可積分条件は\textbf{自動的に}満たされる。リーマン面では任意の $\mu$（$|\mu|<1$）が複素構造を定める。
+\end{note}
+
+\paragraph{座標変換による「見かけの」変形}
+ゲージ理論で $\delta A = d_A \epsilon$ という変形がゲージ変換にすぎなかったのと同様に、$\mu$ の中にも物理的でない変形が含まれる。元の複素構造のまま、点の名前だけを微分同相写像で付け替えてみよう。無限小のベクトル場 $V = V^i(z, \bar z)\,\partial_i$（正則である必要はない）に沿って点を動かすと、付け替え後の「正則座標」は
+\begin{equation}
+    w^i = z^i + V^i(z, \bar z)
+\end{equation}
+となる。これを \eqref{eq:beltrami-eq} の多次元版に代入すると、1次の近似で
+\begin{equation}
+    \mu^i{}_{\bar j} = \partial_{\bar j} V^i
+    \qquad\text{すなわち}\qquad
+    \mu = \bar\partial V, \quad V \in \Omega^{0,0}(X, T_X)
+    \label{eq:trivial-deformation}
+\end{equation}
+を得る。これは点の名前を付け替えただけで、複素多様体としては元と全く同じものである。したがって\textbf{$\bar\partial$-完全な $\mu$ は自明な変形}として除かねばならない。（$\bar\partial^2 = 0$ なので、$\mu = \bar\partial V$ は \eqref{eq:linear-integrability} を自動的に満たす。前節で $d_A^2 = 0$ のおかげでゲージ変換が平坦性を保ったことに対応する。）
+
+特に $V$ が\textbf{正則}なベクトル場（$\bar\partial V = 0$）ならば $\mu = 0$ であり、この座標変換は複素構造を全く変えない。これは複素多様体 $X$ の\textbf{無限小自己同型}である。
+
+\paragraph{まとめ：Dolbeault複体}
+以上の3つの役者は、次の系列（\textbf{Dolbeault複体}）にまとめられる（図\ref{fig:dolbeault-complex}）。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=3.2cm, every node/.style={font=\small}]
+    \node (z0) at (0,0) {$0$};
+    \node (A) at (2.2,0) {$\Omega^{0,0}(X, T_X)$};
+    \node (B) at (6.0,0) {$\Omega^{0,1}(X, T_X)$};
+    \node (C) at (9.8,0) {$\Omega^{0,2}(X, T_X)$};
+    \node (z1) at (12.2,0) {$\cdots$};
+    \draw[->] (z0) -- (A);
+    \draw[->] (A) -- node[above] {$\bar\partial$} (B);
+    \draw[->] (B) -- node[above] {$\bar\partial$} (C);
+    \draw[->] (C) -- (z1);
+    \node[align=center, blue!60!black] at (2.2,-1.0) {ベクトル場 $V$\\（座標変換の生成子）};
+    \node[align=center, blue!60!black] at (6.0,-1.0) {Beltrami微分 $\mu$\\（複素構造の変形）};
+    \node[align=center, blue!60!black] at (9.8,-1.0) {$\bar\partial\mu$\\（可積分性の破れ）};
+    \node[align=center, red!70!black] at (2.2,-2.1) {$H^0$：自己同型};
+    \node[align=center, red!70!black] at (6.0,-2.1) {$H^1$：変形};
+    \node[align=center, red!70!black] at (9.8,-2.1) {$H^2$：障害};
+\end{tikzpicture}
+\caption{複素構造の変形を記述するDolbeault複体。前節のゲージ理論の変形複体 $\Omega^0(\mathrm{ad}P) \to \Omega^1(\mathrm{ad}P) \to \Omega^2(\mathrm{ad}P)$ と同じ役割分担になっている。}
+\label{fig:dolbeault-complex}
+\end{figure}
+
+各段のコホモロジー
+\begin{equation}
+    H^q(X, T_X) \;\equiv\; \frac{\ker\bigl(\bar\partial : \Omega^{0,q}(X, T_X) \to \Omega^{0,q+1}(X, T_X)\bigr)}{\mathrm{im}\bigl(\bar\partial : \Omega^{0,q-1}(X, T_X) \to \Omega^{0,q}(X, T_X)\bigr)}
+\end{equation}
+を\textbf{Dolbeaultコホモロジー}と呼ぶ（正確には $H^{0,q}_{\bar\partial}(X, T_X)$ と書くべきものだが、Dolbeaultの定理により層係数コホモロジー $H^q(X, T_X)$ と一致するので、この記号を用いるのが普通である）。特に
+\begin{equation*}
+    H^1(X, T_X) = \frac{\{\mu \mid \bar\partial\mu = 0\}}{\{\bar\partial V\}}
+    = \frac{\text{（線形化された）可積分な変形}}{\text{座標変換による見かけの変形}}
+\end{equation*}
+が、物理的に意味のある複素構造の無限小変形の空間である。
 
 \begin{mythm}{小平・スペンサー}{kodaira-spencer}
 $X$ をコンパクト複素多様体とする。$X$ の複素構造の無限小変形は、座標変換による自明な変形を除いて $H^1(X, T_X)$ の元と1対1に対応する。特に、複素構造のモジュライ空間 $\mathcal{M}_{\text{cx}}$ が $[X]$ の近傍で滑らかならば
@@ -2105,34 +2278,93 @@ $X$ をコンパクト複素多様体とする。$X$ の複素構造の無限小
 であり、$H^0(X, T_X)$ は無限小自己同型（正則ベクトル場）、$H^2(X, T_X)$ は変形の障害を与える。
 \end{mythm}
 
-$X$ が $n$ 次元Calabi--Yau多様体の場合には、正則 $n$ 形式 $\Omega$ との縮約によって $T_X \cong \Lambda^{n-1} T^*_X$ という同型があるので、
+$X$ がコンパクトならHodge理論（前節の定理\ref{thm:hodge}の複素版）により $H^1(X, T_X)$ は有限次元であり、モジュライ空間は有限次元になる。
+
+\paragraph{別の見方：推移関数をずらす}
+小平とスペンサーのもともとの見方は、「複素多様体は正則な座標近傍の貼り合わせであり、その貼り合わせ方をずらす」というものである（前節図\ref{fig:gauge-vs-gluing}の貼り合わせの描像と同じ発想である）。$X = \bigcup_\alpha U_\alpha$ を座標近傍で覆い、重なり $U_\alpha \cap U_\beta$ 上で座標が正則な推移関数 $z_\alpha = f_{\alpha\beta}(z_\beta)$ で貼り合わされているとする。
+\begin{enumerate}
+    \item 推移関数をパラメータ $t$ でずらし $f_{\alpha\beta}(z_\beta, t)$ とする。その1次の変化 $\theta_{\alpha\beta} = \frac{\partial f^i_{\alpha\beta}}{\partial t}\big|_{t=0}\frac{\partial}{\partial z^i_\alpha}$ は、重なり $U_\alpha \cap U_\beta$ 上の\textbf{正則ベクトル場}である。
+    \item 3つの近傍の貼り合わせの整合性 $f_{\alpha\gamma} = f_{\alpha\beta} \circ f_{\beta\gamma}$ を $t$ で微分すると、$\theta_{\alpha\gamma} = \theta_{\alpha\beta} + \theta_{\beta\gamma}$（\textbf{コサイクル条件}）を得る。これが「閉」に当たる。
+    \item 各近傍の中で正則な座標の取り替え $z_\alpha \to z_\alpha + t V_\alpha(z_\alpha)$ を行っても複素多様体は変わらないが、$\theta_{\alpha\beta}$ は $\theta_{\alpha\beta} + V_\alpha - V_\beta$ だけ変わる。これが「完全」に当たる。
+\end{enumerate}
+したがって本質的な変形は「コサイクル $/$ $V_\alpha - V_\beta$ の形のもの」であり、これはČechコホモロジー $H^1(X, T_X)$ に他ならない。
+
+\begin{note}
+Čechの描像とBeltrami微分の描像は次のようにつながる。正則とは限らない滑らかなベクトル場 $V_\alpha$ を各近傍でうまく選ぶと（1の分割を使う）、$\theta_{\alpha\beta} = V_\alpha - V_\beta$ と書ける。$\theta_{\alpha\beta}$ は正則なので $\bar\partial V_\alpha = \bar\partial V_\beta$ が重なりの上で成り立ち、したがって $\mu \equiv \bar\partial V_\alpha$ は近傍によらない大域的な $\Omega^{0,1}(X, T_X)$ の元を定める。これは自動的に $\bar\partial\mu = 0$ を満たす。つまり「貼り合わせのずれ」を各近傍の内部に滑らかに押し込むと、それが Beltrami 微分になる（符号は規約による）。これがDolbeaultの定理の中身である。
+\end{note}
+
+\paragraph{Calabi--Yau多様体の場合}
+$X$ が $n$ 次元Calabi--Yau多様体であるとは、至るところ0にならない正則 $n$ 形式 $\Omega$ が存在することである。$\mu$ のベクトルの添字を $\Omega$ の添字の1つに縮約すると
+\begin{equation}
+    \mu \;\longmapsto\; \mu \lrcorner\, \Omega, \qquad
+    (\mu \lrcorner\, \Omega)_{i_1 \cdots i_{n-1} \bar k} = \Omega_{i_1 \cdots i_{n-1} l}\, \mu^l{}_{\bar k}
+\end{equation}
+という $(n-1, 1)$ 形式が得られる（$n = 3$ なら $(\mu\lrcorner\Omega)_{ij\bar k} = \Omega_{ijl}\mu^l{}_{\bar k}$）。
+\begin{itemize}
+    \item $\Omega$ は至るところ0にならないので、この対応は可逆である（$T_X \cong \Lambda^{n-1} T^*_X$）。
+    \item $\Omega$ は正則（$\bar\partial \Omega = 0$）なので $\bar\partial(\mu\lrcorner\Omega) = (\bar\partial\mu)\lrcorner\Omega$ となり、閉形式は閉形式に、完全形式は完全形式に移る。
+\end{itemize}
+したがってコホモロジーどうしも同型になり、
 \begin{equation}
     T_{[X]} \mathcal{M}_{\text{cx}} \cong H^{1}(X, T_X) \cong H^{n-1, 1}(X)
 \end{equation}
-となる。超弦理論のコンパクト化において、有効理論に現れるモジュライ・スカラー場の数がこのコホモロジー群の次元 $h^{n-1,1}$ によって与えられるのは、まさにこれが複素構造のモジュライ空間の接空間の次元を表しているからである。
+を得る。右辺は $X$ の位相的なデータ（Hodge数 $h^{n-1,1}$）だけで次元が決まる。超弦理論のCalabi--Yau 3次元多様体へのコンパクト化では、複素構造のモジュライに対応する質量0のスカラー場（モジュライ場）が $h^{2,1}$ 個現れる。例えば $\mathbb{CP}^4$ 内の5次超曲面（quintic）では $h^{2,1} = 101$ である。なお、Calabi--Yau多様体では $H^2(X, T_X) \cong H^{n-1,2}(X)$ が0でなくても実際の障害は生じないこと（Bogomolov--Tian--Todorovの定理）が知られており、複素構造のモジュライ空間は滑らかで次元は $h^{n-1,1}$ そのものになる。
 
 \subsection{例：トーラスとリーマン面の変形}
 
-第\ref{ch:intro}章で扱ったトーラス $E_\tau = \mathbb{C}/(\mathbb{Z} + \tau\mathbb{Z})$ に小平・スペンサー理論を適用してみよう。$E_\tau$ の接束は自明（大域的なベクトル場 $\partial_z$ が存在し $T_E \cong \mathcal{O}$）であるから、
+第\ref{ch:intro}章で扱ったトーラス $E_\tau = \mathbb{C}/(\mathbb{Z} + \tau\mathbb{Z})$ に小平・スペンサー理論を適用してみよう。
+
+\paragraph{$H^0$ と $H^1$ の計算}
+$E_\tau$ 上には大域的に定義されたベクトル場 $\partial_z$ があるので、接束は自明である（$T_E \cong \mathcal{O}$）。したがってベクトル場 $V = V^z \partial_z$ やBeltrami微分 $\mu = \mu^z{}_{\bar z}\, d\bar z\,\partial_z$ は、トーラス上の（二重周期的な）関数 $V^z$、$\mu^z{}_{\bar z}$ と同じものである。
+\begin{itemize}
+    \item $H^0$：正則で二重周期的な関数は、コンパクトな $E_\tau$ 上で最大値をとるので最大値原理により定数しかない。よって $H^0(E, T_E) \cong \mathbb{C}$（$V = c\,\partial_z$）。
+    \item $H^1$：複素1次元なので $\bar\partial\mu = 0$ は自動的に成り立つ。$\mu^z{}_{\bar z}$ を格子に関してFourier展開すると、0でない波数のモードは $e^{i(kz + \bar k\bar z)}$ の形をしており、どれも $\partial_{\bar z}$ で「割る」ことができる（$\partial_{\bar z}$ の固有値 $i\bar k \neq 0$）。割れないのは定数モードだけである。よって $H^1(E, T_E) \cong \mathbb{C}$（$\mu = $ 定数）。
+\end{itemize}
+まとめると
 \begin{equation}
     H^0(E, T_E) \cong H^0(E, \mathcal{O}) \cong \mathbb{C}, \qquad H^1(E, T_E) \cong H^{0,1}(E) \cong \mathbb{C}
 \end{equation}
-となる。$H^1$ が1次元であることは、モジュライ・パラメータが $\tau$ ただ1つの複素数であることと一致している。
+である。$H^1$ が1次元であることは、モジュライ・パラメータが $\tau$ ただ1つの複素数であることと一致している。
+
+\paragraph{$\delta\tau$ と定数 $\mu$ の対応}
+定数の $\mu$ が実際に $\tau$ の変化に対応していることを確かめよう。$\tau \to \tau + \delta\tau$ と変形すると、基本平行四辺形は図\ref{fig:torus-deform}のように傾く。この変形は実線形写像で実現できる。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.2]
+    \coordinate (O) at (0,0);
+    \coordinate (one) at (1,0);
+    \coordinate (tau) at (0.35,0.9);
+    \coordinate (taup) at (0.6,1.0);
+    \fill[gray!12] (O) -- (one) -- ($(one)+(tau)$) -- (tau) -- cycle;
+    \draw[thick] (O) -- (one) -- ($(one)+(tau)$) -- (tau) -- cycle;
+    \draw[thick, dashed, red!70!black] (O) -- (one) -- ($(one)+(taup)$) -- (taup) -- cycle;
+    \draw[->, red!70!black, thick] (tau) -- (taup) node[midway, above, yshift=1pt, font=\small] {$\delta\tau$};
+    \fill (O) circle (0.025) node[below left] {$0$};
+    \fill (one) circle (0.025) node[below] {$1$};
+    \fill (tau) circle (0.025) node[left] {$\tau$};
+    \fill[red!70!black] (taup) circle (0.025) node[above right, yshift=4pt] {$\tau + \delta\tau$};
+    \node[font=\small] at (0.65,0.42) {$E_\tau$};
+\end{tikzpicture}
+\caption{トーラスの変形 $\tau \to \tau + \delta\tau$。基本平行四辺形（灰色）を実線形写像 $w = z + \varepsilon(z - \bar z)$ で傾けたもの（破線）が $E_{\tau+\delta\tau}$ である。実線形写像は円を楕円に写すので、図\ref{fig:beltrami-ellipse}の意味で一定の $\mu$ をもつ。}
+\label{fig:torus-deform}
+\end{figure}
 
 \begin{note}
-$\tau \to \tau + \delta\tau$ という変形に対応するBeltrami微分を求めよう。$E_\tau$ 上の座標 $z$ を用いて、
+$E_\tau$ 上の座標 $z$ を用いて、
 \begin{equation}
     w = z + \varepsilon (z - \bar{z}), \qquad \varepsilon = \frac{\delta\tau}{\tau - \bar{\tau}} = \frac{\delta\tau}{2i\,\mathrm{Im}\,\tau}
 \end{equation}
-とおく。$z \to z + 1$ のとき $w \to w + 1$、$z \to z + \tau$ のとき $w \to w + \tau + \varepsilon(\tau - \bar{\tau}) = w + (\tau + \delta\tau)$ となるから、$w$ は変形後のトーラス $E_{\tau + \delta\tau}$ の正則座標である。新しい複素構造の正則関数 $f$ は $(\partial_{\bar z} - \mu^z{}_{\bar z}\,\partial_z) f = 0$ を満たすので、$f = w$ を代入して
+とおく（$z - \bar z = 2i\,\mathrm{Im}\,z$ なので、実軸を動かさず虚軸方向だけを傾ける写像である）。$z \to z + 1$ のとき $w \to w + 1$、$z \to z + \tau$ のとき $w \to w + \tau + \varepsilon(\tau - \bar{\tau}) = w + (\tau + \delta\tau)$ となるから、$w$ は変形後のトーラス $E_{\tau + \delta\tau}$ の正則座標である。\eqref{eq:beltrami-eq} より
 \begin{equation}
     \mu^z{}_{\bar z} = \frac{\partial_{\bar z} w}{\partial_z w} = -\frac{\varepsilon}{1 + \varepsilon} \simeq -\frac{\delta\tau}{2i\,\mathrm{Im}\,\tau}
 \end{equation}
-を得る。これは定数であり明らかに $\bar\partial\mu = 0$ を満たす。一方、$\mu = \bar{\partial} V$ と書けたとすると、$V$ の周期性から $\int_E \mu^z{}_{\bar z}\, d^2z = \int_E \partial_{\bar z} V^z \, d^2 z = 0$ となるが、左辺は $\delta\tau \neq 0$ ならば非ゼロである。よって $\mu$ は $\bar\partial$-完全ではなく、$H^1(E, T_E)$ の非自明な元として $\delta\tau$ と1対1に対応する。
+を得る。これは定数であり、上で求めた $H^1$ の代表元そのものである。念のため、これが $\bar\partial$-完全でないことを直接確かめておく。$\mu = \bar{\partial} V$ と書けたとすると、$V$ の周期性から $\int_E \mu^z{}_{\bar z}\, d^2z = \int_E \partial_{\bar z} V^z \, d^2 z = 0$ となるが、左辺は $\delta\tau \neq 0$ ならば非ゼロである。よって $\mu$ は $H^1(E, T_E)$ の非自明な元として $\delta\tau$ と1対1に対応する。
 \end{note}
 
 一方、$H^0(E, T_E) \cong \mathbb{C}$ は並進 $z \to z + c$ という連続的な自己同型を表している。この自己同型を取り除くために1点（原点）を固定したものが楕円曲線であり、第\ref{ch:intro}章の $\mathcal{M}_1 = \mathbb{H}/SL(2,\mathbb{Z})$ は、正確にはこの1点付きトーラスのモジュライ空間 $\mathcal{M}_{1,1}$ である。
 
+\paragraph{一般の種数}
 一般の種数のリーマン面についても、同様の計算から次が得られる。
 
 \begin{myprop}{リーマン面の変形と自己同型}{riemann-surface}
@@ -2148,21 +2380,27 @@ $\tau \to \tau + \delta\tau$ という変形に対応するBeltrami微分を求�
 である。特に $g \geq 2$ のリーマン面のモジュライ空間 $\mathcal{M}_g$ の複素次元は $3g - 3$ である。
 \end{myprop}
 
+リーマン面では $\Omega^{0,2} = 0$ なので $H^2(\Sigma, T_\Sigma) = 0$ であり、\textbf{障害は決して生じない}。したがって $H^1$ の次元がそのままモジュライ空間の次元になる。
+
 \begin{note}
-接束 $T_\Sigma = K^{-1}$（$K$ は標準束）の次数は $\deg T_\Sigma = 2 - 2g$ である。Riemann--Rochの定理
+接束 $T_\Sigma = K^{-1}$（$K$ は標準束、すなわち $dz$ の束）の次数は $\deg T_\Sigma = 2 - 2g$ である（ベクトル場の零点の個数を符号付きで数えたもの $=$ Euler数）。Riemann--Rochの定理
 \begin{equation*}
     \dim H^0(\Sigma, L) - \dim H^1(\Sigma, L) = \deg L - g + 1
 \end{equation*}
-を $L = T_\Sigma$ に適用すると、$\dim H^0 - \dim H^1 = 3 - 3g$ を得る。
+を $L = T_\Sigma$ に適用すると、$\dim H^0 - \dim H^1 = 3 - 3g$ を得る。あとは $H^0$ か $H^1$ の一方を求めればよい。次数が負の直線束は正則な切断をもたない（もし切断があれば、その零点の個数 $= \deg L \geq 0$ となって矛盾する）ことを用いる。
 \begin{itemize}
-    \item $g \geq 2$：$\deg T_\Sigma < 0$ なので正則な切断は存在せず $H^0 = 0$。よって $\dim H^1 = 3g - 3$。
+    \item $g \geq 2$：$\deg T_\Sigma < 0$ なので正則なベクトル場は存在せず $H^0 = 0$。よって $\dim H^1 = 3g - 3$。
     \item $g = 1$：$T_\Sigma \cong \mathcal{O}$ なので $H^0 \cong \mathbb{C}$。よって $\dim H^1 = 1$（上で計算した $\tau$ の変形）。
     \item $g = 0$：Serre双対性より $H^1(T_\Sigma) \cong H^0(K^2)^*$ であり、$\deg K^2 = -4 < 0$ なので $H^1 = 0$。よって $\dim H^0 = 3$（$PSL(2, \mathbb{C})$ の生成子 $\partial_z,\ z\partial_z,\ z^2\partial_z$）。球面には変形の自由度がない。
 \end{itemize}
 \end{note}
 
 \begin{note}
-Serre双対性により $H^1(\Sigma, T_\Sigma) \cong H^0(\Sigma, K^2)^*$ であり、モジュライの余接空間は正則2次微分 $\phi = \phi_{zz}\,dz^2$ の空間と同一視される。弦理論のPolyakov経路積分では、ゲージ固定で現れる $b$ ゴーストの零モードがまさにこの正則2次微分であり、$c$ ゴーストの零モードは正則ベクトル場 $H^0(\Sigma, T_\Sigma)$ に対応する。したがって $g \geq 2$ では $3g-3$ 個の $b$ 零モードが存在し、それをBeltrami微分と対にすることで $\mathcal{M}_g$ 上の積分測度が構成される（第9章）。$g = 0, 1$ では $c$ 零モード（共形Killingベクトル）が現れ、頂点演算子の位置を固定することでこれを処理する。
+$3g-3$ という数は直観的にも理解できる。$g \geq 2$ のリーマン面は、$3g-3$ 本の閉曲線で切ると $2g-2$ 個の「ズボン（3つの穴のあいた球面）」に分解される。ズボンは3つの境界の長さだけで形が決まるので、モジュライは各切り口の「長さ」と、貼り合わせるときの「ねじれ角」の2つの実パラメータで与えられる。合計 $2(3g-3)$ 個の実パラメータ、すなわち $3g-3$ 個の複素パラメータである（Fenchel--Nielsen座標）。
+\end{note}
+
+\begin{note}
+Serre双対性により $H^1(\Sigma, T_\Sigma) \cong H^0(\Sigma, K^2)^*$ であり、モジュライの余接空間は正則2次微分 $\phi = \phi_{zz}\,dz^2$ の空間と同一視される（対は $\langle \phi, \mu\rangle = \int_\Sigma \phi_{zz}\mu^z{}_{\bar z}\, d^2z$ で与えられ、$\mu = \bar\partial V$ に対しては部分積分により0になる）。弦理論のPolyakov経路積分では、ゲージ固定で現れる $b$ ゴーストの零モードがまさにこの正則2次微分であり、$c$ ゴーストの零モードは正則ベクトル場 $H^0(\Sigma, T_\Sigma)$ に対応する。したがって $g \geq 2$ では $3g-3$ 個の $b$ 零モードが存在し、それをBeltrami微分と対にすることで $\mathcal{M}_g$ 上の積分測度が構成される（第9章）。$g = 0, 1$ では $c$ 零モード（共形Killingベクトル）が現れ、頂点演算子の位置を固定することでこれを処理する。
 \end{note}
 
 \section{コホモロジーの高次項：自己同型と変形の障害}
